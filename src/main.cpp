@@ -211,19 +211,6 @@ void autonomous(void) {
 /*  You must modify the code to add your own robot specific commands here.   */
 /*---------------------------------------------------------------------------*/
 
-void claw_intake_200(){
-  if (claw_intake.power() > 0) {
-    claw_intake.stop();
-  } else {
-    claw_intake.spin(forward, 200, vex::velocityUnits::rpm);
-  }
-}
-void claw_intake_100(){
-  claw_intake.spin(forward, 100, vex::velocityUnits::rpm);
-}
-void claw_outtake(){
-  claw_intake.spin(reverse);
-}
 
 void usercontrol(void) { // dont need void in parameter
   // User control code here, inside the loop
@@ -238,8 +225,12 @@ void usercontrol(void) { // dont need void in parameter
     // ........................................................................
     cascade_1.setVelocity(200,rpm);
     cascade_2.setVelocity(200,rpm);
+    cascade_3.setVelocity(200,rpm);
+    cascade_4.setVelocity(200,rpm);
     cascade_1.setStopping(hold);
     cascade_2.setStopping(hold);
+    cascade_3.setStopping(hold);
+    cascade_4.setStopping(hold);
     /*
     Controller1.ButtonL1.pressed(claw_intake_200);
     Controller1.ButtonDown.pressed(claw_intake_100);
@@ -249,25 +240,31 @@ void usercontrol(void) { // dont need void in parameter
 
     // Cascade control
     if (Controller1.ButtonR2.pressing()) {
-      cascade_1.spin(forward);
-      cascade_2.spin(forward);
-    } else if (Controller1.ButtonR1.pressing()) {
       cascade_1.spin(reverse);
       cascade_2.spin(reverse);
+      cascade_3.spin(reverse);
+      cascade_4.spin(reverse);
+    } else if (Controller1.ButtonR1.pressing()) {
+      cascade_1.spin(forward);
+      cascade_2.spin(forward);
+      cascade_3.spin(forward);
+      cascade_4.spin(forward);
     } else {
       cascade_1.stop();
       cascade_2.stop();
+      cascade_3.stop();
+      cascade_4.stop();
     }
 
     if (Controller1.ButtonL1.pressing()) {
-      claw_intake.spin(forward, 200, rpm);
+      claw.spin(forward, 200, rpm);
     } else if (Controller1.ButtonL2.pressing()) {
-      claw_intake.spin(reverse);
+      claw.spin(reverse);
     }
      else if (Controller1.ButtonDown.pressing()) {
-      claw_intake.spin(forward, 100, rpm);
+      claw.spin(forward, 100, rpm);
     } else {
-      claw_intake.stop();
+      claw.stop();
     }
     
 

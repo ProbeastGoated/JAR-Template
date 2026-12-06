@@ -10,25 +10,20 @@ brain  Brain;
 //The motor constructor takes motors as (port, ratio, reversed), so for example
 //motor LeftFront = motor(PORT1, ratio6_1, false);
 controller Controller1;
-// My controls
-/*motor FrontLeft = motor(PORT12, ratio6_1, true);
-motor FrontRight = motor(PORT19, ratio6_1, false);
-motor BackLeft = motor(PORT3, ratio6_1, true);
-motor BackRight = motor(PORT11, ratio6_1, false);
-*/
+
 motor FrontLeft = motor(PORT11, ratio6_1, true);
 motor FrontRight = motor(PORT1, ratio6_1, false);
 motor BackLeft = motor(PORT19, ratio6_1, true);
 motor BackRight = motor(PORT10, ratio6_1, false);
 
-motor intake_11 = motor(PORT3, ratio6_1, false);
-motor intake_5_5 = motor(PORT16, ratio18_1, true);
+// 9 is bottom right, 6 is top right, 16 is top left, 17 is bottom left
+motor cascade_1 = motor(PORT9, ratio18_1, false);
+motor cascade_2 = motor(PORT17, ratio18_1, true);
+motor cascade_3 = motor(PORT6, ratio18_1, true);
+motor cascade_4 = motor(PORT16, ratio18_1, false);
 
-motor cascade_1 = motor(PORT9, ratio18_1, true);
-motor cascade_2 = motor(PORT18, ratio18_1, false);
 
-motor claw_intake = motor(PORT13, ratio18_1, false);
-motor claw_wrist = motor(PORT20, ratio18_1, false);
+motor claw = motor(PORT18, ratio18_1, false);
 
 inertial Inertial = inertial(PORT8);
 rotation Rotation = rotation(PORT7);

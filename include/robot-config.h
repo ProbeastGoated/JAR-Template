@@ -11,14 +11,12 @@ extern motor BackLeft;
 extern motor FrontRight;
 extern motor BackRight;
 
-extern motor intake_11;
-extern motor intake_5_5;
-
 extern motor cascade_1;
 extern motor cascade_2;
+extern motor cascade_3;
+extern motor cascade_4;
 
-extern motor claw_wrist;
-extern motor claw_intake;
+extern motor claw;
 
 //Add your devices below, and don't forget to do the same in robot-config.cpp:
 extern inertial Inertial;
