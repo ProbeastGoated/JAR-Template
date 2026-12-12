@@ -105,7 +105,7 @@ PORT8,
 
 );
 
-int current_auton_selection = 0;
+int current_auton_selection = 2;
 bool auto_started = false;
 
 /**
@@ -214,6 +214,16 @@ void autonomous(void) {
 
 void usercontrol(void) { // dont need void in parameter
   // User control code here, inside the loop
+  cascade_1.resetPosition();
+  cascade_2.resetPosition();
+  cascade_3.resetPosition();
+  cascade_4.resetPosition();
+  cascade_1.setStopping(hold);
+  cascade_2.setStopping(hold);
+  cascade_3.setStopping(hold);
+  cascade_4.setStopping(hold);
+  bool goingToPosition = false;
+  bool bWasPressed = false;
   while (1) {
     // This is the main execution loop for the user control program.
     // Each time through the loop your program should update motor + servo
@@ -223,33 +233,41 @@ void usercontrol(void) { // dont need void in parameter
     // Insert user code here. This is where you use the joystick values to
     // update your motors, etc.
     // ........................................................................
+  
+    // Cascade control
     cascade_1.setVelocity(200,rpm);
     cascade_2.setVelocity(200,rpm);
     cascade_3.setVelocity(200,rpm);
     cascade_4.setVelocity(200,rpm);
-    cascade_1.setStopping(hold);
-    cascade_2.setStopping(hold);
-    cascade_3.setStopping(hold);
-    cascade_4.setStopping(hold);
-    /*
-    Controller1.ButtonL1.pressed(claw_intake_200);
-    Controller1.ButtonDown.pressed(claw_intake_100);
-    Controller1.ButtonL2.pressed(claw_outtake);
-    */
-  
+    bool bNow = Controller1.ButtonB.pressing();
+    bool bPressed = bNow && !bWasPressed;
+    bWasPressed = bNow;
 
-    // Cascade control
     if (Controller1.ButtonR2.pressing()) {
+      goingToPosition = false;
+      cascade_1.setVelocity(150,rpm);
+      cascade_2.setVelocity(150,rpm);
+      cascade_3.setVelocity(150,rpm);
+      cascade_4.setVelocity(150,rpm);
       cascade_1.spin(reverse);
       cascade_2.spin(reverse);
       cascade_3.spin(reverse);
       cascade_4.spin(reverse);
     } else if (Controller1.ButtonR1.pressing()) {
+      goingToPosition = false;
       cascade_1.spin(forward);
       cascade_2.spin(forward);
       cascade_3.spin(forward);
       cascade_4.spin(forward);
-    } else {
+    }
+      else if (bPressed) {
+      goingToPosition = true;
+      cascade_1.spinToPosition(20, degrees);
+      cascade_2.spinToPosition(20, degrees);
+      cascade_3.spinToPosition(20, degrees);
+      cascade_4.spinToPosition(20, degrees);
+      }
+    else if (!goingToPosition) {
       cascade_1.stop();
       cascade_2.stop();
       cascade_3.stop();
@@ -266,7 +284,6 @@ void usercontrol(void) { // dont need void in parameter
     } else {
       claw.stop();
     }
-    
 
     //Replace this line with chassis.control_tank(); for tank drive 
     //or chassis.control_holonomic(); for holo drive.

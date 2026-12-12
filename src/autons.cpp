@@ -21,11 +21,221 @@ void default_constants(){
   chassis.set_swing_exit_conditions(1, 300, 3000);
 }
 
-void Right_15_second_auton(){
+void Right_15_second_auton()
+{
+  cascade_1.setVelocity(200,rpm);
+  cascade_2.setVelocity(200,rpm);
+  cascade_3.setVelocity(200,rpm);
+  cascade_4.setVelocity(200,rpm);
+  claw.setVelocity(200,rpm);
+  chassis.set_drive_constants(10.5, 2, 0, 13, 0);
+  chassis.set_drive_exit_conditions(1,200,1500);
+  chassis.set_turn_constants(7,.4,0,1,0);
+  chassis.set_turn_exit_conditions(10,300,1500);
+  cascade_1.spinFor(forward,140,degrees,false);
+  cascade_2.spinFor(forward,140,degrees,false);
+  cascade_3.spinFor(forward,140,degrees,false);
+  cascade_4.spinFor(forward,140,degrees,false);
+  chassis.drive_distance(25.25);
+  cascade_1.spinFor(reverse,150,degrees,false);
+  cascade_2.spinFor(reverse,150,degrees,false);
+  cascade_3.spinFor(reverse,150,degrees,false);
+  cascade_4.spinFor(reverse,150,degrees,false);
+  claw.spin(reverse);
+  wait(600,vex::timeUnits::msec);
+  chassis.turn_to_angle(-35);
+  cascade_1.spinFor(forward,100,degrees,false);
+  cascade_2.spinFor(forward,100,degrees,false);
+  cascade_3.spinFor(forward,100,degrees,false);
+  cascade_4.spinFor(forward,100,degrees,false);
+  claw.stop();
+  // This is where it tries to lign up with the match loader
+  chassis.drive_distance(-26);
+  chassis.turn_to_angle(-115);
+  cascade_1.spinFor(reverse,130,degrees,false);
+  cascade_2.spinFor(reverse,130,degrees,false);
+  cascade_3.spinFor(reverse,130,degrees,false);
+  cascade_4.spinFor(reverse,130,degrees,false);
+  chassis.drive_distance(13.5);
+  while(Distance.objectDistance(inches) > 2.5){
+    claw.spin(forward);
+  }
+  wait(400,vex::timeUnits::msec);
+  claw.stop();
+  chassis.drive_distance(-2);
+  cascade_1.spinFor(forward,300,degrees,false);
+  cascade_2.spinFor(forward,300,degrees,false);
+  cascade_3.spinFor(forward,300,degrees,false);
+  cascade_4.spinFor(forward,300,degrees,false);
+  chassis.drive_distance(-11);
+  chassis.turn_to_angle(-25);
+  chassis.drive_distance(28);
+  cascade_1.spinFor(reverse,90,degrees,false);
+  cascade_2.spinFor(reverse,90,degrees,false);
+  cascade_3.spinFor(reverse,90,degrees,false);
+  cascade_4.spinFor(reverse,90,degrees,false);
+  claw.spin(reverse);
+  wait(100,vex::timeUnits::msec);
+  chassis.drive_distance(-28);
+  claw.stop();
+  chassis.turn_to_angle(-115);
+  //Now getting second match loader
+  cascade_1.spinFor(reverse,250,degrees,false);
+  cascade_2.spinFor(reverse,250,degrees,false);
+  cascade_3.spinFor(reverse,250,degrees,false);
+  cascade_4.spinFor(reverse,250,degrees,false);
+  claw.spin(forward);
+  chassis.drive_distance(13.25);
+  waitUntil(claw.voltage() > 10);
+  wait(200,vex::timeUnits::msec);
+  claw.stop();
+  wait(10,vex::timeUnits::msec);
+  chassis.drive_distance(-2);
+  cascade_1.spinFor(forward,600,degrees,false);
+  cascade_2.spinFor(forward,600,degrees,false);
+  cascade_3.spinFor(forward,600,degrees,false);
+  cascade_4.spinFor(forward,600,degrees,false);
+  chassis.drive_distance(-11);
+  chassis.turn_to_angle(-25);
+  chassis.drive_distance(28);
+  cascade_1.spinFor(reverse,100,degrees,false);
+  cascade_2.spinFor(reverse,100,degrees,false);
+  cascade_3.spinFor(reverse,100,degrees,false);
+  cascade_4.spinFor(reverse,100,degrees,false);
+  claw.spin(reverse);
 }
 
 void skills_auto()
-{}
+{
+  cascade_1.setVelocity(200,rpm);
+  cascade_2.setVelocity(200,rpm);
+  cascade_3.setVelocity(200,rpm);
+  cascade_4.setVelocity(200,rpm);
+  claw.setVelocity(200,rpm);
+  chassis.set_drive_constants(10.5, 2, 0, 13, 0);
+  chassis.set_drive_exit_conditions(1,200,1500);
+  chassis.set_turn_constants(7,.4,0,1,0);
+  chassis.set_turn_exit_conditions(10,300,1500);
+  cascade_1.spinFor(forward,140,degrees,false);
+  cascade_2.spinFor(forward,140,degrees,false);
+  cascade_3.spinFor(forward,140,degrees,false);
+  cascade_4.spinFor(forward,140,degrees,false);
+  chassis.drive_distance(25.25);
+  cascade_1.spinFor(reverse,150,degrees,false);
+  cascade_2.spinFor(reverse,150,degrees,false);
+  cascade_3.spinFor(reverse,150,degrees,false);
+  cascade_4.spinFor(reverse,150,degrees,false);
+  claw.spin(reverse);
+  wait(600,vex::timeUnits::msec);
+  chassis.turn_to_angle(-35);
+  cascade_1.spinFor(forward,100,degrees,false);
+  cascade_2.spinFor(forward,100,degrees,false);
+  cascade_3.spinFor(forward,100,degrees,false);
+  cascade_4.spinFor(forward,100,degrees,false);
+  claw.stop();
+  // This is where it tries to lign up with the match loader
+  chassis.drive_distance(-26);
+  chassis.turn_to_angle(-115);
+  cascade_1.spinFor(reverse,130,degrees,false);
+  cascade_2.spinFor(reverse,130,degrees,false);
+  cascade_3.spinFor(reverse,130,degrees,false);
+  cascade_4.spinFor(reverse,130,degrees,false);
+  chassis.drive_distance(13.5);
+  while(Distance.objectDistance(inches) > 2.5){
+    claw.spin(forward);
+  }
+  wait(400,vex::timeUnits::msec);
+  claw.stop();
+  chassis.drive_distance(-2);
+  cascade_1.spinFor(forward,300,degrees,false);
+  cascade_2.spinFor(forward,300,degrees,false);
+  cascade_3.spinFor(forward,300,degrees,false);
+  cascade_4.spinFor(forward,300,degrees,false);
+  chassis.drive_distance(-11);
+  chassis.turn_to_angle(-25);
+  chassis.drive_distance(28);
+  cascade_1.spinFor(reverse,90,degrees,false);
+  cascade_2.spinFor(reverse,90,degrees,false);
+  cascade_3.spinFor(reverse,90,degrees,false);
+  cascade_4.spinFor(reverse,90,degrees,false);
+  claw.spin(reverse);
+  wait(100,vex::timeUnits::msec);
+  chassis.drive_distance(-28);
+  claw.stop();
+  chassis.turn_to_angle(-115);
+  //Now getting second match loader
+  cascade_1.spinFor(reverse,250,degrees,false);
+  cascade_2.spinFor(reverse,250,degrees,false);
+  cascade_3.spinFor(reverse,250,degrees,false);
+  cascade_4.spinFor(reverse,250,degrees,false);
+  claw.spin(forward);
+  chassis.drive_distance(13.25);
+  waitUntil(claw.voltage() > 10);
+  wait(200,vex::timeUnits::msec);
+  claw.stop();
+  wait(10,vex::timeUnits::msec);
+  chassis.drive_distance(-2);
+  cascade_1.spinFor(forward,600,degrees,false);
+  cascade_2.spinFor(forward,600,degrees,false);
+  cascade_3.spinFor(forward,600,degrees,false);
+  cascade_4.spinFor(forward,600,degrees,false);
+  chassis.drive_distance(-11);
+  chassis.turn_to_angle(-25);
+  chassis.drive_distance(28);
+  cascade_1.spinFor(reverse,100,degrees,false);
+  cascade_2.spinFor(reverse,100,degrees,false);
+  cascade_3.spinFor(reverse,100,degrees,false);
+  cascade_4.spinFor(reverse,100,degrees,false);
+  claw.spin(reverse);
+  //Third match loader
+  cascade_1.spinFor(reverse,550,degrees,false);
+  cascade_2.spinFor(reverse,550,degrees,false);
+  cascade_3.spinFor(reverse,550,degrees,false);
+  cascade_4.spinFor(reverse,550,degrees,false);
+  chassis.drive_distance(-28);
+  claw.stop();
+  chassis.turn_to_angle(-115);
+  claw.spin(forward);
+  chassis.drive_distance(12.5);
+  waitUntil(claw.voltage() > 10);
+  wait(200,vex::timeUnits::msec);
+  claw.stop();
+  wait(10,vex::timeUnits::msec);
+  chassis.drive_distance(-2);
+  cascade_1.spinFor(forward,900,degrees,false);
+  cascade_2.spinFor(forward,900,degrees,false);
+  cascade_3.spinFor(forward,900,degrees,false);
+  cascade_4.spinFor(forward,900,degrees,false);
+  chassis.drive_distance(-11);
+  chassis.turn_to_angle(-25);
+  chassis.drive_distance(28);
+  wait(200,vex::timeUnits::msec);
+  cascade_1.spinFor(reverse,150,degrees,false);
+  cascade_2.spinFor(reverse,150,degrees,false);
+  cascade_3.spinFor(reverse,150,degrees,false);
+  cascade_4.spinFor(reverse,150,degrees,false);
+  claw.spin(reverse);
+  wait(200,vex::timeUnits::msec);
+  claw.stop();
+
+  
+  
+  /*
+  cascade_1.spinFor(reverse,120,degrees,false);
+  cascade_2.spinFor(reverse,120,degrees,false);
+  cascade_3.spinFor(reverse,120,degrees,false);
+  cascade_4.spinFor(reverse,120,degrees,false);
+  wait(100,vex::timeUnits::msec);
+  claw.spin(reverse);
+  wait(100,vex::timeUnits::msec);
+  claw.stop();
+  cascade_1.spinFor(forward,120,degrees,false);
+  cascade_2.spinFor(forward,120,degrees,false);
+  cascade_3.spinFor(forward,120,degrees,false);
+  cascade_4.spinFor(forward,120,degrees,false);
+  chassis.turn_to_angle(30);*/
+  
+}
 
 /**
  * Sets constants to be more effective for odom movements.

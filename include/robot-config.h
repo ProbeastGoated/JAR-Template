@@ -19,6 +19,7 @@ extern motor cascade_4;
 extern motor claw;
 
 //Add your devices below, and don't forget to do the same in robot-config.cpp:
+extern distance Distance;
 extern inertial Inertial;
 extern rotation Rotation;
 
